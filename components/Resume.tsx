@@ -75,7 +75,7 @@ export default function Resume({ sp, sim, life, region, onClose }: {
             {CAN_PRINT && <button type="button" onClick={() => window.print()} className="btn">Print / Save as PDF</button>}
           </div>
         </div>
-        {copied && <p className="text-muted" role="status">{copied}</p>}
+        {copied && <p role="status">{copied}</p>}
         {sim.readiness.issues.filter((i) => i.severity === 'blocker').map((i) => (
           <p key={i.message} className="text-bad"><span className="font-bold">Blocker.</span> Before you send this: {i.message} (fit score {sim.readiness.score})</p>
         ))}
@@ -94,7 +94,7 @@ export default function Resume({ sp, sim, life, region, onClose }: {
           <header className="flex flex-col gap-1 border-b border-line pb-4">
             <p className="font-bold text-accent">Landlord pet resume</p>
             <h1 className="font-display text-[clamp(2rem,5vw,3rem)] font-bold leading-tight tracking-tight">{petName.trim() || sp.name}</h1>
-            <p className="text-muted">
+            <p>
               {petName.trim() ? `${sp.name}. ` : ''}Prepared by {owner.trim() || '[your name]'} on {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.
             </p>
           </header>
@@ -124,8 +124,8 @@ export default function Resume({ sp, sim, life, region, onClose }: {
             <li>{sim.insured ? `Pet insurance in place; I cover the ${gbp(sim.emergency)} excess on any claim.` : `Emergency fund of ${gbp(sim.emergency)} set aside for vet bills.`}</li>
           </Section>
 
-          {sp.legal_notes && <p className="text-muted">{sp.legal_notes}</p>}
-          <p className="text-sm text-muted">
+          {sp.legal_notes && <p>{sp.legal_notes}</p>}
+          <p className="text-sm">
             Under the Renters&apos; Rights Act 2025 (England), tenants can ask to keep a pet and landlords must not unreasonably refuse.
             I&apos;m happy to agree reasonable conditions in writing.
           </p>
@@ -136,7 +136,7 @@ export default function Resume({ sp, sim, life, region, onClose }: {
 
           <div className="flex flex-col gap-3 print:hidden">
             {full ? (
-              <p className="text-muted">You have {MAX_PRODUCTS} products, the most this list holds. Remove one to add another.</p>
+              <p>You have {MAX_PRODUCTS} products, the most this list holds. Remove one to add another.</p>
             ) : (
               <>
                 {process.env.NEXT_PUBLIC_PREVIEW !== '1' && <LinkForm onAdd={add} onFail={(url) => setManual({ url })} />}
@@ -152,7 +152,7 @@ export default function Resume({ sp, sim, life, region, onClose }: {
           <div className="flex flex-col gap-6">
             <section className="flex flex-col gap-1">
               <h3 className="font-semibold">Starter kit</h3>
-              <p className="max-w-[70ch] text-muted print:hidden">Tick what you plan to buy. Untick a line to swap it for your own product.</p>
+              <p className="max-w-[70ch] print:hidden">Tick what you plan to buy. Untick a line to swap it for your own product.</p>
               <ul className="flex flex-col border-t border-line">
                 {kitLines.map((l) => (
                   <li key={l.id} className={`border-b border-line ${l.on ? '' : 'text-muted print:hidden'}`}>
@@ -170,7 +170,7 @@ export default function Resume({ sp, sim, life, region, onClose }: {
             <section className={`flex flex-col gap-1 ${items.length ? '' : 'print:hidden'}`}>
               <h3 className="font-semibold">Your products</h3>
               {items.length === 0 ? (
-                <p className="border-t border-line pt-3 text-muted">Nothing added yet. Paste a product link or add an item by hand.</p>
+                <p className="border-t border-line pt-3">Nothing added yet. Paste a product link or add an item by hand.</p>
               ) : (
                 <ul className="flex flex-col border-t border-line">
                   {items.map((it) => (
@@ -182,8 +182,8 @@ export default function Resume({ sp, sim, life, region, onClose }: {
 
             <div className="dock sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-x-0 border-b-0 px-4 pb-[max(.75rem,env(safe-area-inset-bottom,0px))] pt-3 sm:static sm:mx-0 sm:px-0 print:static print:mx-0 print:border-x-0 print:px-0">
               <dl className="flex flex-col gap-1">
-                <div className="flex justify-between gap-3"><dt className="text-muted">Starter kit ({sum.kitCount} {sum.kitCount === 1 ? 'item' : 'items'})</dt><dd className="tabular-nums"><Pounds p={sum.kitPence} /></dd></div>
-                <div className="flex justify-between gap-3"><dt className="text-muted">Your products ({sum.productCount} {sum.productCount === 1 ? 'item' : 'items'})</dt><dd className="tabular-nums"><Pounds p={sum.productPence} /></dd></div>
+                <div className="flex justify-between gap-3"><dt>Starter kit ({sum.kitCount} {sum.kitCount === 1 ? 'item' : 'items'})</dt><dd className="tabular-nums"><Pounds p={sum.kitPence} /></dd></div>
+                <div className="flex justify-between gap-3"><dt>Your products ({sum.productCount} {sum.productCount === 1 ? 'item' : 'items'})</dt><dd className="tabular-nums"><Pounds p={sum.productPence} /></dd></div>
               </dl>
               <div aria-live="polite" aria-atomic="true" className="flex items-baseline justify-between gap-3">
                 <span className="font-bold">Total</span>
@@ -460,11 +460,11 @@ function ProductRow({ it, kind, set, remove }: { it: ShopItem; kind: string; set
           <div className="col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 sm:col-span-1 sm:flex-col sm:items-end print:col-span-1 print:flex-col print:items-end">
             <p className="hidden text-sm text-muted print:block">Qty {it.qty}</p>
             <div className="inline-flex items-center rounded-control border border-edge print:hidden">
-              <button type="button" aria-label={`Decrease quantity of ${it.title}`} disabled={it.qty <= 1} onClick={() => clamp(it.qty - 1)} className="size-11 cursor-pointer text-xl font-bold hover:bg-line disabled:cursor-not-allowed disabled:opacity-40">−</button>
+              <button type="button" aria-label={`Decrease quantity of ${it.title}`} disabled={it.qty <= 1} onClick={() => clamp(it.qty - 1)} className="size-11 cursor-pointer text-xl font-bold hover:bg-raised disabled:cursor-not-allowed disabled:opacity-40">−</button>
               <input type="number" min={1} max={MAX_QTY} inputMode="numeric" aria-label={`Quantity of ${it.title}`} value={it.qty}
                 onChange={(e) => e.target.value !== '' && clamp(Math.trunc(Number(e.target.value)))}
                 className="h-11 w-12 bg-transparent text-center tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
-              <button type="button" aria-label={`Increase quantity of ${it.title}`} disabled={it.qty >= MAX_QTY} onClick={() => clamp(it.qty + 1)} className="size-11 cursor-pointer text-xl font-bold hover:bg-line disabled:cursor-not-allowed disabled:opacity-40">+</button>
+              <button type="button" aria-label={`Increase quantity of ${it.title}`} disabled={it.qty >= MAX_QTY} onClick={() => clamp(it.qty + 1)} className="size-11 cursor-pointer text-xl font-bold hover:bg-raised disabled:cursor-not-allowed disabled:opacity-40">+</button>
             </div>
 
             {it.pricePence === null ? (

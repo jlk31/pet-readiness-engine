@@ -14,7 +14,7 @@ export const placeKey = (p: NearbyPlace) => `${p.name}${p.lat}${p.lon}`;
  */
 export function PlaceGlyph({ kind, n, selected }: { kind: PlaceKind; n: number; selected?: boolean }) {
   const shelter = kind === 'shelter', shape = shelter ? 'M0 -13L13 -2V12H-13V-2Z' : undefined;
-  const common = { fill: shelter ? 'var(--s1)' : 'var(--s3)', stroke: selected ? 'var(--fg)' : 'var(--bg)', strokeWidth: selected ? 3 : 2, strokeLinejoin: 'round' as const };
+  const common = { fill: shelter ? 'var(--s2)' : 'var(--s3)', stroke: selected ? 'var(--fg)' : 'var(--bg)', strokeWidth: selected ? 3 : 2, strokeLinejoin: 'round' as const };
   return (
     <g>
       {shape ? <path d={shape} {...common} /> : <circle r={12} {...common} />}
@@ -42,7 +42,7 @@ function PlaceList({ title, places, selected, onSelect }: { title: string; place
                 </button>
                 <span className="whitespace-nowrap py-2.5 tabular-nums text-muted">{p.km.toFixed(1)} km</span>
               </div>
-              {p.town && <span className="-mt-2 pl-9 text-muted">{p.town}</span>}
+              {p.town && <span className="-mt-2 pl-9">{p.town}</span>}
               {url && (
                 <a href={url} target="_blank" rel="noopener noreferrer" className="link min-w-0 flex-wrap gap-x-2 pl-9 underline">
                   {site ? 'Visit website' : 'View on OpenStreetMap'}
@@ -68,7 +68,7 @@ export default function NearbyPlaces({ found, region, className, selected, onSel
         {found && <p className="text-sm text-muted">Distances are in a straight line from your spot. Pick one to see it on the map.</p>}
       </div>
       {!found ? (
-        <p className="text-muted">Drop a pin or enter a postcode to see the nearest rescue centres and pet shops.</p>
+        <p>Drop a pin or enter a postcode to see the nearest rescue centres and pet shops.</p>
       ) : (
         <div className="grid gap-6 md:grid-cols-2">
           <div className="flex flex-col gap-4">

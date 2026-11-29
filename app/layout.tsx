@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 // Every page renders per request: the CSP nonce (proxy.ts) and the signed-in user are request-specific.
@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   description,
   openGraph: { title, description, type: 'website', locale: 'en_GB', siteName: 'pawprint-ledger' },
 };
+
+export const viewport: Viewport = { themeColor: '#0f1b2d', colorScheme: 'dark' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

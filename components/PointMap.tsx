@@ -8,7 +8,7 @@ type Coord = number | (() => number);
 interface GMap { panTo(p: Pt): void; setZoom(z: number): void; getZoom(): number | undefined; addListener(e: 'click', cb: (ev: { latLng?: { lat(): number; lng(): number } | null }) => void): unknown }
 interface GMarker { position: { lat: Coord; lng: Coord } | null; addListener(e: 'dragend', cb: () => void): unknown }
 interface Maps {
-  importLibrary(n: 'maps'): Promise<{ Map: new (el: HTMLElement, o: object) => GMap; ColorScheme: { FOLLOW_SYSTEM: unknown } }>;
+  importLibrary(n: 'maps'): Promise<{ Map: new (el: HTMLElement, o: object) => GMap; ColorScheme: { DARK: unknown } }>;
   importLibrary(n: 'marker'): Promise<{ AdvancedMarkerElement: new (o: object) => GMarker }>;
 }
 declare global { interface Window { google?: { maps: Maps }; __mapsReady?: () => void } }
@@ -59,7 +59,7 @@ function PointMap({ point, onPick }: Props) {
       const p = pointRef.current;
       const map = new Map(el.current, {
         center: p ? { lat: p.lat, lng: p.lon } : { lat: 54, lng: -2.5 }, zoom: p ? 14 : 5, mapId: process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID',
-        colorScheme: ColorScheme.FOLLOW_SYSTEM, disableDefaultUI: true, zoomControl: true, gestureHandling: 'cooperative',
+        colorScheme: ColorScheme.DARK, disableDefaultUI: true, zoomControl: true, gestureHandling: 'cooperative',
       });
       const marker = new AdvancedMarkerElement({ map, gmpDraggable: true, title: 'Your spot', position: p && { lat: p.lat, lng: p.lon } });
       api.current = { map, marker };

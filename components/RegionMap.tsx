@@ -35,7 +35,7 @@ const FLY_MS = 350;
 const DOUBLE_TAP_MS = 300;
 const ARROWS: Record<string, [number, number]> = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
 // Regions have their own fill and border tokens so they stand clear of the page in both themes; the chosen one is also drawn with a heavier outline.
-const FILL = 'cursor-crosshair fill-(--map-fill) stroke-(--map-line) aria-checked:stroke-fg aria-checked:[stroke-width:2.5]';
+const FILL = 'cursor-crosshair fill-(--map-fill) stroke-(--map-line) aria-checked:stroke-accent aria-checked:[stroke-width:2.5]';
 const CHOSEN = 'aria-checked:fill-(--map-sel) aria-checked:hover:fill-(--map-sel)';
 const CHOSEN_ZOOMED = 'aria-checked:fill-[color-mix(in_srgb,var(--map-sel)_60%,var(--map-fill))] aria-checked:hover:fill-[color-mix(in_srgb,var(--map-sel)_60%,var(--map-fill))]';
 const MAP_BTN = 'btn-ghost size-11 bg-surface p-0 text-xl';
@@ -369,7 +369,7 @@ export default function RegionMap({ region, point, postcode, onPick, found, sele
           {hoverPath && <path d={hoverPath} fillRule="evenodd" pointerEvents="none" className="fill-[color-mix(in_srgb,var(--accent)_16%,transparent)]" />}
           {spotPath && zoomed && (
             <path d={spotPath} fillRule="evenodd" pointerEvents="none" vectorEffect="non-scaling-stroke" strokeLinejoin="round"
-              className="fill-[color-mix(in_srgb,var(--s2)_32%,transparent)] stroke-fg" strokeWidth={2} />
+              className="fill-[color-mix(in_srgb,var(--accent)_32%,transparent)] stroke-accent" strokeWidth={2} />
           )}
           {upp > 0 && <Labels items={near} upp={upp} regionOp={fade(zoom, 0, 0.1, 1.9, 2.4)} countyOp={fade(zoom, 1.9, 2.3, 6.4, 7)} />}
           {/* Rescue centres (house) and pet shops (circle), numbered as in the list. They are decorative here: the list items are the buttons. */}

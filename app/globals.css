@@ -1,30 +1,16 @@
 @import "tailwindcss";
 
-/* Warm white canvas, clean white surfaces, evergreen primary, apricot used sparingly (chosen map region, chart line 2). Form rail left, results right; stacks on phones. Two radii: card and control.
-   --edge is the border of anything you can operate (3:1 against its background); --line is only a hairline divider.
-   --s1..s3 are the chart and marker colours (evergreen, apricot, slate blue), 3:1 or better against both surfaces. */
+/* One dark design: deep navy canvas, white text, coral for the things you act on. The device's light or dark setting is ignored (print is the one exception, below).
+   Panels sit on --surface, hover and chosen rows on --raised. --edge is the border of anything you can operate (3:1 against canvas and surface); --line is only a hairline divider.
+   Text is white; --muted (captions, units) is still 8:1 or better. Coral (--accent) is button fill, link text, focus ring and map selection.
+   --s1..s3 are the chart and marker colours (coral, teal, sky), 3:1 or better against the surface. --good, --warn, --bad are status text and meters. */
 :root {
-  --bg: #fbfaf7; --surface: #ffffff; --fg: #1b1f1d; --muted: #5b625e; --line: #e7e3dc; --edge: #868c88;
-  --accent: #1e5a4f; --accent-hover: #164a40; --accent-fg: #ffffff; --ring: #1e5a4f;
-  --s1: #1e5a4f; --s2: #cf6636; --s3: #4a6a8e;
-  --good: #1d6b3c; --warn: #8a5200; --bad: #b3261e;
-  --map-fill: #dce8df; --map-line: #7c9487; --map-sub: #aec1b5; --map-sel: #f6d5c4;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111614; --surface: #182019; --fg: #eef1ee; --muted: #a3ada7; --line: #2a332e; --edge: #6e7b74;
-    --accent: #6fc2ae; --accent-hover: #88d0be; --accent-fg: #0a1511; --ring: #6fc2ae;
-    --s1: #6fc2ae; --s2: #f0a27a; --s3: #8fb0d6;
-    --good: #6fcb8e; --warn: #e9b84f; --bad: #ff9a8f;
-    --map-fill: #26372f; --map-line: #6a857a; --map-sub: #3b4f45; --map-sel: #4f3b31; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #111614; --surface: #182019; --fg: #eef1ee; --muted: #a3ada7; --line: #2a332e; --edge: #6e7b74;
-  --accent: #6fc2ae; --accent-hover: #88d0be; --accent-fg: #0a1511; --ring: #6fc2ae;
-  --s1: #6fc2ae; --s2: #f0a27a; --s3: #8fb0d6;
-  --good: #6fcb8e; --warn: #e9b84f; --bad: #ff9a8f;
-  --map-fill: #26372f; --map-line: #6a857a; --map-sub: #3b4f45; --map-sel: #4f3b31; color-scheme: dark;
+  color-scheme: dark;
+  --bg: #0f1b2d; --surface: #17263d; --raised: #1e3150; --fg: #ffffff; --muted: #c9d3e0; --line: #2a3d5c; --edge: #5d7396;
+  --accent: #ff8260; --accent-hover: #ff9a7c; --accent-fg: #0f1b2d; --ring: #ff8260;
+  --s1: #ff8260; --s2: #3dd6b0; --s3: #7cb8ff;
+  --good: #3dd6b0; --warn: #ffc857; --bad: #ff6b6b;
+  --map-fill: #22375a; --map-line: #7f9ac4; --map-sub: #34507a; --map-sel: #634455;
 }
 /* More contrast on request: solid borders, muted text as dark as body text. */
 @media (prefers-contrast: more) {
@@ -32,7 +18,7 @@
 }
 
 @theme inline {
-  --color-bg: var(--bg); --color-surface: var(--surface); --color-fg: var(--fg); --color-muted: var(--muted);
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-raised: var(--raised); --color-fg: var(--fg); --color-muted: var(--muted);
   --color-line: var(--line); --color-edge: var(--edge); --color-accent: var(--accent); --color-accent-fg: var(--accent-fg);
   --color-good: var(--good); --color-warn: var(--warn); --color-bad: var(--bad);
   --radius-card: .75rem; --radius-control: .5rem;
@@ -67,8 +53,8 @@
     border-radius: var(--radius-control); padding: .5rem 1.25rem; font-size: 1rem; font-weight: 700; line-height: 1.25; cursor: pointer; }
   .btn { background: var(--accent); color: var(--accent-fg); }
   .btn:hover { background: var(--accent-hover); }
-  .btn-ghost { border-color: var(--fg); }
-  .btn-ghost:hover { background: var(--fg); color: var(--bg); }
+  .btn-ghost { border-color: var(--edge); }
+  .btn-ghost:hover { background: var(--raised); border-color: var(--fg); }
   .btn:disabled, .btn-ghost:disabled { background: var(--line); color: var(--muted); border-color: var(--edge); cursor: not-allowed; }
   /* Text button: looks like a link, still 44px tall. */
   .link { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; color: var(--accent); font-weight: 700; text-underline-offset: .25em; cursor: pointer; }
@@ -109,7 +95,8 @@
   :focus-visible { outline: 2px solid Highlight; }
 }
 
-/* Print in light colours whatever the screen theme. */
+/* Print: black on white paper whatever the screen looks like. */
 @media print {
-  :root:root:root { --bg: #fff; --surface: #fff; --fg: #000; --muted: #444; --line: #ccc; --edge: #666; --accent: #1e5a4f; --accent-fg: #fff; --ring: #1e5a4f; --good: #1d6b3c; --warn: #8a5200; --bad: #b3261e; color-scheme: light; }
+  :root:root:root { --bg: #fff; --surface: #fff; --raised: #fff; --fg: #000; --muted: #444; --line: #ccc; --edge: #666; --accent: #000; --accent-fg: #fff; --ring: #000; --good: #1d6b3c; --warn: #8a5200; --bad: #b3261e;
+    --s1: #b03a1a; --s2: #0b7a62; --s3: #2a5f9e; --map-fill: #eee; --map-line: #666; --map-sub: #ccc; --map-sel: #f3c9bd; color-scheme: light; }
 }

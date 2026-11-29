@@ -221,7 +221,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
             <h1 className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight">
               Compare what different pets cost to keep.
             </h1>
-            <p className="max-w-[48ch] text-lg text-muted">
+            <p className="max-w-[48ch] text-lg">
               Prices are UK averages, adjusted for your region and for the hours you are out.
               {initial ? ` Showing your saved scenario "${initial.name}".` : ' Starts with an example: renting a flat in London, out 9 hours a day.'}
             </p>
@@ -282,7 +282,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
               <legend className={`${GROUP} mb-2`}>Your home</legend>
               <div className="mb-1 grid grid-cols-2 divide-x divide-edge overflow-hidden rounded-control border border-edge">
                 {(['flat', 'house'] as const).map((h) => (
-                  <label key={h} className="relative flex min-h-11 cursor-pointer items-center justify-center gap-2 px-3 py-2 font-bold capitalize has-[:checked]:bg-fg has-[:checked]:text-bg has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-(--ring)">
+                  <label key={h} className="relative flex min-h-11 cursor-pointer items-center justify-center gap-2 px-3 py-2 font-bold capitalize has-[:checked]:bg-accent has-[:checked]:text-accent-fg has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-(--ring)">
                     <input type="radio" id={`housing-${h}`} name="housing" checked={life.housing === h} onChange={() => set('housing', h)} className="sr-only" />
                     <Icon name="house" className="size-4" />{h}
                   </label>
@@ -364,7 +364,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
         {/* Results */}
         <main className="flex min-w-0 flex-col gap-6">
           {results.length === 0 ? (
-            <p className="rounded-card border border-dashed border-edge p-8 text-center text-muted">Pick at least one pet to compare.</p>
+            <p className="rounded-card border border-dashed border-edge p-8 text-center">Pick at least one pet to compare.</p>
           ) : (
             <>
               {/* Live summary: fixed to the bottom on phones, sticky at the top of this column on desktop. */}
@@ -395,7 +395,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
                 <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0 max-w-[70ch]">
                     <h2 className={H2}>Lifetime cost, year by year</h2>
-                    <p className="text-muted">
+                    <p>
                       {perYear ? 'What each year costs.' : 'Running total from the year you get them.'} Other prices rise {assume.generalInflation * 100}% a year,
                       vet and insurance {Math.round(assume.medicalInflation * 100)}%. Insurance and check-ups cost more once a pet is a senior.
                     </p>
@@ -403,7 +403,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
                   <div role="group" aria-label="Chart view" className="flex divide-x divide-edge overflow-hidden rounded-control border border-edge">
                     {[['Running total', false], ['Per year', true]].map(([label, v]) => (
                       <button key={String(label)} type="button" aria-pressed={perYear === v} onClick={() => setPerYear(v as boolean)}
-                        className={`min-h-11 px-4 py-2 font-bold ${perYear === v ? 'bg-fg text-bg' : 'text-muted hover:text-fg'}`}>{label}</button>
+                        className={`min-h-11 px-4 py-2 font-bold ${perYear === v ? 'bg-accent text-accent-fg' : 'hover:bg-raised'}`}>{label}</button>
                     ))}
                   </div>
                 </div>
@@ -451,7 +451,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
                                 {item.trigger && <span className={`ml-2 text-xs ${active ? 'text-warn' : 'text-muted'}`}>{active ? 'added for your routine' : 'not needed'}</span>}
                               </td>
                               <td className="py-2 pr-3 text-right font-mono">{gbp(amount)}</td>
-                              <td className="py-2 pr-3 text-muted">{FREQ[item.frequency]}</td>
+                              <td className="py-2 pr-3">{FREQ[item.frequency]}</td>
                               <td className="py-2 text-right text-xs text-muted">
                                 {item.service && mult[item.service] !== 1 ? `×${mult[item.service]} ${region}` : ''}
                               </td>
@@ -504,7 +504,7 @@ function PetCard({ name, kind, sim, i, emergencyOn, onResume }: { name: string; 
       </div>
       <dl className="grid grid-cols-2 gap-4">
         <div className="col-span-2 flex flex-col">
-          <dt className="text-sm font-bold text-muted">Per month</dt>
+          <dt className="text-sm font-bold">Per month</dt>
           <dd className="font-display text-5xl font-bold tracking-tight tabular-nums">{gbp(sim.monthly)}</dd>
         </div>
         <Figure label="Upfront" value={gbp(sim.upfront)} />
@@ -562,7 +562,7 @@ function Comparison({ results, className }: { results: { sp: SpeciesWithCosts; s
         <table className="w-full min-w-[28rem] text-sm tabular-nums">
           <thead>
             <tr className="text-left">
-              <th className="sticky left-0 bg-surface p-3 font-semibold text-muted">Best value marked</th>
+              <th className="sticky left-0 bg-surface p-3 font-semibold">Best value marked</th>
               {results.map(({ sp }) => <th key={sp.id} scope="col" className="p-3 text-right font-semibold">{sp.name}</th>)}
             </tr>
           </thead>
@@ -573,7 +573,7 @@ function Comparison({ results, className }: { results: { sp: SpeciesWithCosts; s
               const tie = vals.every((v) => v === target);
               return (
                 <tr key={label} className="border-t border-line">
-                  <th scope="row" className="sticky left-0 bg-surface p-3 text-left font-normal text-muted">{label}</th>
+                  <th scope="row" className="sticky left-0 bg-surface p-3 text-left font-normal">{label}</th>
                   {vals.map((v, i) => (
                     <td key={results[i].sp.id} className={`p-3 text-right font-mono ${v === target && !tie ? 'font-bold text-good' : ''}`}>
                       {v === target && !tie && <span className="mr-2 text-xs font-bold uppercase tracking-wide">best</span>}{format(v)}
@@ -615,7 +615,7 @@ function VetList({ vets, at, postcode, exotic, className }: { vets: Vet[] | 'loa
       ) : 'error' in vets ? (
         <p className="text-warn">{vets.error}</p>
       ) : vets.length === 0 ? (
-        <p className="text-muted">No vets are mapped within 10 km. Try a nearby town's postcode.</p>
+        <p>No vets are mapped within 10 km. Try a nearby town's postcode.</p>
       ) : (
         <ul className="flex flex-col">
           {vets.map((v) => (
@@ -625,7 +625,7 @@ function VetList({ vets, at, postcode, exotic, className }: { vets: Vet[] | 'loa
                 <span className="inline-flex min-h-11 items-center whitespace-nowrap font-mono tabular-nums text-muted">{v.km.toFixed(1)} km</span>
               </div>
               {v.emergency && <span className="self-start rounded-control border border-good px-2 text-sm font-bold text-good">24-hour / emergency</span>}
-              {v.address && <p className="text-muted">{v.address}</p>}
+              {v.address && <p>{v.address}</p>}
               {v.phone && <p className="select-all font-mono">{v.phone}</p>}
               {v.website && <a href={v.website} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center truncate text-accent underline underline-offset-2">{v.website.replace(/^https?:\/\//, '')}</a>}
             </li>
@@ -640,7 +640,7 @@ function VetList({ vets, at, postcode, exotic, className }: { vets: Vet[] | 'loa
 function Figure({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col">
-      <dt className="text-sm font-bold text-muted">{label}</dt>
+      <dt className="text-sm font-bold">{label}</dt>
       <dd className="font-display text-2xl font-bold tracking-tight tabular-nums">{value}</dd>
     </div>
   );

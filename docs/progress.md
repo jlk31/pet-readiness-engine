@@ -15,8 +15,9 @@
 - Product reader works without Supabase (memory rate limit); shopping list pictures downscaled in the browser.
 - Accessibility pass (axe 0 violations, 44px targets, AAA body text); offline UK data (outcodes, districts, shelters, pet shops, labels); zoomable labelled map with search, markers and geolocation.
 
+- Coordinate readout and entry removed; single dark navy + coral design with white text; no dark text on screen (filled controls use deep fills).
+
 ## Next
-- Recolour (evergreen + apricot) and remove the coordinate controls (in progress).
 - Deploy (e.g. Vercel) and set the Supabase site/redirect URLs and env vars there; add a Google Maps key for street-level maps.
 - Test a real sign-up confirmation email end to end.
 - Parks near the postcode for dogs; more species in seed.json.
@@ -28,3 +29,4 @@
 - 2026-11-28: Map, anti-AI pass, product link reader (SSRF-safe) and shopping list; tested against the user's real Max & Woody's and Moonbox pages.
 - 2026-11-28: Zoomable map with county/city/town labels, offline place search, fly-to, markers for nearby shelters and shops; geolocation allowed for self; Supabase connected (free plan).
 - 2026-11-29: Navy + coral single dark design with white text (user picked from three options).
+- 2026-11-29: White text on every filled control and marker; reflect run.

@@ -16,3 +16,6 @@
 - The artifact preview can't reach any other host (Postcodes.io, Overpass, map tiles, Google). Everything shown there must be bundled; postcode lookups there use the outcode centre.
 - Secrets pasted into chat end up in the transcript: use the credential form (request_credential) instead, and rotate anything pasted.
 - `dist/preview.html` built from the working tree can include a worker's unfinished changes; build the preview from a clean worktree at HEAD when workers are mid-edit.
+- The dark-text audit (no dark text on dark backgrounds) lives only in the session scratchpad (darkaudit.cjs); rerun it by hand after colour changes until it is added to the repo.
+- `--accent-hover` is still defined in app/globals.css but unused since filled buttons switched to `--accent-fill`; safe to delete in a later tidy-up.
+- README and the CLAUDE.md design rule still mention light and dark values; the app is now one dark design (see decisions 2026-11-29).

@@ -30,7 +30,7 @@ export default async function ScenariosPage() {
               </div>
               <form action={deleteScenario}>
                 <input type="hidden" name="id" value={s.id} />
-                <button className="btn-ghost !border-bad text-bad hover:!bg-bad hover:!text-surface">Delete</button>
+                <button className="btn-ghost !border-bad text-bad hover:!bg-(--bad-fill) hover:!text-accent-fg">Delete</button>
               </form>
             </li>
           ))}

@@ -339,7 +339,7 @@ function PictureField({ id, image, onChange }: { id: string; image: string | nul
       )}
       <input id={id} type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" aria-busy={busy}
         onChange={(e) => { take(e.target.files?.[0]); e.target.value = ''; }}
-        className="min-w-0 text-sm text-muted file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-control file:border file:border-fg file:bg-transparent file:px-5 file:py-2 file:font-bold file:text-fg hover:file:bg-fg hover:file:text-bg" />
+        className="min-w-0 text-sm text-muted file:mr-3 file:min-h-11 file:cursor-pointer file:rounded-control file:border file:border-fg file:bg-transparent file:px-5 file:py-2 file:font-bold file:text-fg hover:file:bg-raised hover:file:text-fg" />
       <p className="text-xs text-muted">Or click here and paste an image (Ctrl+V or ⌘V). It stays on this device.</p>
       <p role="status" className="text-sm text-bad empty:hidden">{err}</p>
     </div>

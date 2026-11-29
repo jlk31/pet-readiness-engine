@@ -282,7 +282,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
               <legend className={`${GROUP} mb-2`}>Your home</legend>
               <div className="mb-1 grid grid-cols-2 divide-x divide-edge overflow-hidden rounded-control border border-edge">
                 {(['flat', 'house'] as const).map((h) => (
-                  <label key={h} className="relative flex min-h-11 cursor-pointer items-center justify-center gap-2 px-3 py-2 font-bold capitalize has-[:checked]:bg-accent has-[:checked]:text-accent-fg has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-(--ring)">
+                  <label key={h} className="relative flex min-h-11 cursor-pointer items-center justify-center gap-2 px-3 py-2 font-bold capitalize has-[:checked]:bg-accent-fill has-[:checked]:text-accent-fg has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-(--ring)">
                     <input type="radio" id={`housing-${h}`} name="housing" checked={life.housing === h} onChange={() => set('housing', h)} className="sr-only" />
                     <Icon name="house" className="size-4" />{h}
                   </label>
@@ -403,7 +403,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
                   <div role="group" aria-label="Chart view" className="flex divide-x divide-edge overflow-hidden rounded-control border border-edge">
                     {[['Running total', false], ['Per year', true]].map(([label, v]) => (
                       <button key={String(label)} type="button" aria-pressed={perYear === v} onClick={() => setPerYear(v as boolean)}
-                        className={`min-h-11 px-4 py-2 font-bold ${perYear === v ? 'bg-accent text-accent-fg' : 'hover:bg-raised'}`}>{label}</button>
+                        className={`min-h-11 px-4 py-2 font-bold ${perYear === v ? 'bg-accent-fill text-accent-fg' : 'hover:bg-raised'}`}>{label}</button>
                     ))}
                   </div>
                 </div>

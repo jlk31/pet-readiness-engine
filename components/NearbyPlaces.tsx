@@ -14,11 +14,12 @@ export const placeKey = (p: NearbyPlace) => `${p.name}${p.lat}${p.lon}`;
  */
 export function PlaceGlyph({ kind, n, selected }: { kind: PlaceKind; n: number; selected?: boolean }) {
   const shelter = kind === 'shelter', shape = shelter ? 'M0 -13L13 -2V12H-13V-2Z' : undefined;
-  const common = { fill: shelter ? 'var(--s2)' : 'var(--s3)', stroke: selected ? 'var(--fg)' : 'var(--bg)', strokeWidth: selected ? 3 : 2, strokeLinejoin: 'round' as const };
+  const bright = shelter ? 'var(--s2)' : 'var(--s3)';
+  const common = { fill: shelter ? 'var(--s2-fill)' : 'var(--s3-fill)', stroke: selected ? 'var(--fg)' : bright, strokeWidth: selected ? 3 : 2, strokeLinejoin: 'round' as const };
   return (
     <g>
       {shape ? <path d={shape} {...common} /> : <circle r={12} {...common} />}
-      <text y={shelter ? 8 : 5} textAnchor="middle" fontSize={14} fontWeight={700} fill="var(--bg)">{n}</text>
+      <text y={shelter ? 8 : 5} textAnchor="middle" fontSize={14} fontWeight={700} fill="var(--accent-fg)">{n}</text>
     </g>
   );
 }

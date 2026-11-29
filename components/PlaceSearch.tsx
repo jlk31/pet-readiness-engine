@@ -47,7 +47,7 @@ export default function PlaceSearch({ onChoose }: { onChoose: (r: Result) => voi
         className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-auto rounded-control bg-surface shadow-md ring-1 ring-edge">
         {shown && results.map((r, i) => (
           <li key={r.id} id={opt(i)} role="option" aria-selected={i === active}
-            className="group flex min-h-11 cursor-pointer flex-col justify-center px-3 py-1 aria-selected:bg-accent aria-selected:text-accent-fg"
+            className="group flex min-h-11 cursor-pointer flex-col justify-center px-3 py-1 aria-selected:bg-accent-fill aria-selected:text-accent-fg"
             onMouseDown={(e) => e.preventDefault()} onClick={() => choose(r)} onMouseMove={() => setActive(i)}>
             <span className="font-bold">{r.name}</span>
             <span className="text-sm text-muted group-aria-selected:text-accent-fg">{cap(r.kind)}{r.where ? `, ${r.where}` : ''}</span>

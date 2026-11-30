@@ -30,3 +30,4 @@
 - 2026-11-28: Zoomable map with county/city/town labels, offline place search, fly-to, markers for nearby shelters and shops; geolocation allowed for self; Supabase connected (free plan).
 - 2026-11-29: Navy + coral single dark design with white text (user picked from three options).
 - 2026-11-29: White text on every filled control and marker; reflect run.
+- 2026-11-30: Removed the unused `--accent-hover` token and its known-issues note.

@@ -31,3 +31,4 @@
 - 2026-11-29: Navy + coral single dark design with white text (user picked from three options).
 - 2026-11-29: White text on every filled control and marker; reflect run.
 - 2026-11-30: Removed the unused `--accent-hover` token and its known-issues note.
+- 2026-12-01: README map ID note now says the map uses the dark colour scheme, not the system theme.

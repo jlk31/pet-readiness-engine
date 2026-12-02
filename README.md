@@ -4,7 +4,7 @@ UK pet ownership cost & compatibility simulator. Next.js (App Router) + Supabase
 
 ## Structure
 
-Files marked ✓ exist; the rest is the target layout for upcoming phases.
+The main files, all built (✓). Smaller lib modules such as `search.ts`, `labels.ts` and the offline UK data files are not listed.
 
 ```
 app/

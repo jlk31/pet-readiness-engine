@@ -33,3 +33,4 @@
 - 2026-11-30: Removed the unused `--accent-hover` token and its known-issues note.
 - 2026-12-01: README map ID note now says the map uses the dark colour scheme, not the system theme.
 - 2026-12-02: README structure note no longer calls the layout a target for upcoming phases; every listed file exists.
+- 2026-12-03: README setup step now says `supabase db push` applies all three migrations, not both.

@@ -72,7 +72,7 @@ supabase db reset   # applies migrations + seed.sql
 
 The app runs without Supabase (accounts and saving are hidden). To enable them:
 
-1. Create a Supabase project, then `supabase link` and `supabase db push` (applies both migrations), and run `supabase/seed.sql`.
+1. Create a Supabase project, then `supabase link` and `supabase db push` (applies all three migrations), and run `supabase/seed.sql`.
 2. Copy `.env.example` to `.env.local` and fill it in. See that file for what each variable is; only `SCENARIO_ENCRYPTION_KEY` is secret.
 3. In the Supabase dashboard:
    - **Authentication > Providers > Email:** keep "Confirm email" on, and set the minimum password length to 10.

@@ -36,6 +36,8 @@ lib/
 proxy.ts                     ✓ # CSP nonce, security headers, HTTPS redirect, session refresh
 supabase/
   migrations/20261127000000_init.sql ✓
+  migrations/20261128000000_security.sql ✓
+  migrations/20261128120000_reference_grants.sql ✓
   seed.json                  ✓ # source of truth for seed data
   seed.sql                   ✓ # generated: npm run seed:sql
   tests/security.sql         ✓ # RLS / grants attack test (psql against local Supabase)

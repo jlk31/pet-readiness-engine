@@ -50,7 +50,7 @@ scripts/
 
 ```bash
 npm run dev           # http://localhost:3000
-npm test              # engine, validation and crypto tests (node:test)
+npm test              # every lib/*.test.ts (node:test): engine, validation, crypto, map, search and more
 npm run audit         # dependency vulnerability scan
 npm run seed:sql      # regenerate seed.sql after editing seed.json
 npm run preview:html  # bundle the simulator into one HTML file

@@ -35,3 +35,4 @@
 - 2026-12-02: README structure note no longer calls the layout a target for upcoming phases; every listed file exists.
 - 2026-12-03: README setup step now says `supabase db push` applies all three migrations, not both.
 - 2026-12-04: README structure now lists all three migrations, not only init.sql.
+- 2026-12-05: README `npm test` comment now says it runs every lib/*.test.ts, not only engine, validation and crypto.

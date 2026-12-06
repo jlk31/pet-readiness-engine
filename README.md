@@ -51,9 +51,12 @@ scripts/
 ```bash
 npm run dev           # http://localhost:3000
 npm test              # every lib/*.test.ts (node:test): engine, validation, crypto, map, search and more
+npm run typecheck     # tsc --noEmit
 npm run audit         # dependency vulnerability scan
 npm run seed:sql      # regenerate seed.sql after editing seed.json
 npm run preview:html  # bundle the simulator into one HTML file
+npm run art           # regenerate lib/art.ts (silhouettes and icons)
+npm run data          # rebuild the offline UK data files (needs network)
 ```
 
 The engine stays as pure functions in `lib/engine.ts`, which can be tested without a DB or UI.

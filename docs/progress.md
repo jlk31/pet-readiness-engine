@@ -36,3 +36,4 @@
 - 2026-12-03: README setup step now says `supabase db push` applies all three migrations, not both.
 - 2026-12-04: README structure now lists all three migrations, not only init.sql.
 - 2026-12-05: README `npm test` comment now says it runs every lib/*.test.ts, not only engine, validation and crypto.
+- 2026-12-06: README Commands now lists `npm run typecheck`, `npm run art` and `npm run data`.

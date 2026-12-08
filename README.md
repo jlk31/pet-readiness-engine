@@ -29,7 +29,9 @@ lib/
   supabase.ts                ✓ # server-only Supabase client, httpOnly session cookies
   validate.ts                ✓ # server-side validation for every client input (incl. product links)
   product.ts                 ✓ # pure: product name/price/image from JSON-LD, Open Graph or <title>
+  product.test.ts            ✓
   shopping.ts                ✓ # pure: shopping checklist totals, price parsing, saved-item cleaning
+  shopping.test.ts           ✓
   fetch-safe.ts              ✓ # https fetch that refuses private/loopback addresses at connect time
   ratelimit.ts               ✓ # hit_rate_limit helpers shared by server actions and API routes
   crypto.ts                  ✓ # AES-256-GCM for postcodes at rest

@@ -38,3 +38,4 @@
 - 2026-12-05: README `npm test` comment now says it runs every lib/*.test.ts, not only engine, validation and crypto.
 - 2026-12-06: README Commands now lists `npm run typecheck`, `npm run art` and `npm run data`.
 - 2026-12-07: README structure now lists `lib/shopping.ts`.
+- 2026-12-08: README structure now lists `lib/product.test.ts` and `lib/shopping.test.ts`.

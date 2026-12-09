@@ -19,6 +19,8 @@ app/
 components/
   Simulator.tsx              ✓ # form, cards, side-by-side table, chart, vets, breakdown
   Resume.tsx                 ✓ # Landlord Pet Resume + shopping checklist (print / copy as text)
+  RegionMap.tsx              ✓ # built-in offline UK map: zoom, labels, districts, nearby markers
+  PointMap.tsx               ✓ # Google map with a draggable pin (only with a Maps key)
 lib/
   types.ts                   ✓ # mirrors the DB schema
   engine.ts                  ✓ # pure functions: readiness score, gap costs, lifetime projection

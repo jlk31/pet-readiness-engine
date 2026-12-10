@@ -18,3 +18,4 @@
 - `dist/preview.html` built from the working tree can include a worker's unfinished changes; build the preview from a clean worktree at HEAD when workers are mid-edit.
 - The dark-text audit (no dark text on dark backgrounds) lives only in the session scratchpad (darkaudit.cjs); rerun it by hand after colour changes until it is added to the repo.
 - The CLAUDE.md design rule still mentions light and dark values; the app is now one dark design (see decisions 2026-11-29).
+- CI runs `npm audit --audit-level=high`, so a new advisory on any dependency (even a transitive one) fails every push, including README-only commits. From 2026-12-02 every CI run failed on node-tar advisories pulled in by `@tailwindcss/oxide` 4.1; Tailwind 4.3 dropped tar. Run `npm audit --audit-level=high` locally before pushing, and fix it by upgrading the parent package, not by lowering the audit level.

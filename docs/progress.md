@@ -30,3 +30,14 @@
 - 2026-11-28: Zoomable map with county/city/town labels, offline place search, fly-to, markers for nearby shelters and shops; geolocation allowed for self; Supabase connected (free plan).
 - 2026-11-29: Navy + coral single dark design with white text (user picked from three options).
 - 2026-11-29: White text on every filled control and marker; reflect run.
+- 2026-11-30: Removed the unused `--accent-hover` token and its known-issues note.
+- 2026-12-01: README map ID note now says the map uses the dark colour scheme, not the system theme.
+- 2026-12-02: README structure note no longer calls the layout a target for upcoming phases; every listed file exists.
+- 2026-12-03: README setup step now says `supabase db push` applies all three migrations, not both.
+- 2026-12-04: README structure now lists all three migrations, not only init.sql.
+- 2026-12-05: README `npm test` comment now says it runs every lib/*.test.ts, not only engine, validation and crypto.
+- 2026-12-06: README Commands now lists `npm run typecheck`, `npm run art` and `npm run data`.
+- 2026-12-07: README structure now lists `lib/shopping.ts`.
+- 2026-12-08: README structure now lists `lib/product.test.ts` and `lib/shopping.test.ts`.
+- 2026-12-09: README structure now lists `components/RegionMap.tsx` and `components/PointMap.tsx`.
+- 2026-12-10: README structure now lists the MapLabels, PlaceSearch, NearbyPlaces and Icon components.

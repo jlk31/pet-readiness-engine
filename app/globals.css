@@ -8,7 +8,7 @@
 :root {
   color-scheme: dark;
   --bg: #0f1b2d; --surface: #17263d; --raised: #1e3150; --fg: #ffffff; --muted: #c9d3e0; --line: #2a3d5c; --edge: #5d7396;
-  --accent: #ff8260; --accent-hover: #ff9a7c; --accent-fg: #ffffff; --ring: #ff8260;
+  --accent: #ff8260; --accent-fg: #ffffff; --ring: #ff8260;
   --accent-fill: #c94a28; --accent-fill-hover: #b8421f; --bad-fill: #b3261e;
   --s1: #ff8260; --s2: #3dd6b0; --s3: #7cb8ff; --s2-fill: #0b7a61; --s3-fill: #2a64a8;
   --good: #3dd6b0; --warn: #ffc857; --bad: #ff6b6b;

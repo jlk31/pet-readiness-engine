@@ -4,7 +4,7 @@ UK pet ownership cost & compatibility simulator. Next.js (App Router) + Supabase
 
 ## Structure
 
-Files marked ✓ exist; the rest is the target layout for upcoming phases.
+The main files, all built (✓). Smaller lib modules such as `search.ts`, `labels.ts` and the offline UK data files are not listed.
 
 ```
 app/
@@ -19,6 +19,12 @@ app/
 components/
   Simulator.tsx              ✓ # form, cards, side-by-side table, chart, vets, breakdown
   Resume.tsx                 ✓ # Landlord Pet Resume + shopping checklist (print / copy as text)
+  RegionMap.tsx              ✓ # built-in offline UK map: zoom, labels, districts, nearby markers
+  PointMap.tsx               ✓ # Google map with a draggable pin (only with a Maps key)
+  MapLabels.tsx              ✓ # county and place labels for RegionMap, laid out per zoom step
+  PlaceSearch.tsx            ✓ # offline place and postcode district search on the map
+  NearbyPlaces.tsx           ✓ # nearest animal shelters and pet shops list
+  Icon.tsx                   ✓ # icon or species silhouette from lib/art.ts (CSS mask, CSP-safe)
 lib/
   types.ts                   ✓ # mirrors the DB schema
   engine.ts                  ✓ # pure functions: readiness score, gap costs, lifetime projection
@@ -29,6 +35,9 @@ lib/
   supabase.ts                ✓ # server-only Supabase client, httpOnly session cookies
   validate.ts                ✓ # server-side validation for every client input (incl. product links)
   product.ts                 ✓ # pure: product name/price/image from JSON-LD, Open Graph or <title>
+  product.test.ts            ✓
+  shopping.ts                ✓ # pure: shopping checklist totals, price parsing, saved-item cleaning
+  shopping.test.ts           ✓
   fetch-safe.ts              ✓ # https fetch that refuses private/loopback addresses at connect time
   ratelimit.ts               ✓ # hit_rate_limit helpers shared by server actions and API routes
   crypto.ts                  ✓ # AES-256-GCM for postcodes at rest
@@ -36,6 +45,8 @@ lib/
 proxy.ts                     ✓ # CSP nonce, security headers, HTTPS redirect, session refresh
 supabase/
   migrations/20261127000000_init.sql ✓
+  migrations/20261128000000_security.sql ✓
+  migrations/20261128120000_reference_grants.sql ✓
   seed.json                  ✓ # source of truth for seed data
   seed.sql                   ✓ # generated: npm run seed:sql
   tests/security.sql         ✓ # RLS / grants attack test (psql against local Supabase)
@@ -48,10 +59,13 @@ scripts/
 
 ```bash
 npm run dev           # http://localhost:3000
-npm test              # engine, validation and crypto tests (node:test)
+npm test              # every lib/*.test.ts (node:test): engine, validation, crypto, map, search and more
+npm run typecheck     # tsc --noEmit
 npm run audit         # dependency vulnerability scan
 npm run seed:sql      # regenerate seed.sql after editing seed.json
 npm run preview:html  # bundle the simulator into one HTML file
+npm run art           # regenerate lib/art.ts (silhouettes and icons)
+npm run data          # rebuild the offline UK data files (needs network)
 ```
 
 The engine stays as pure functions in `lib/engine.ts`, which can be tested without a DB or UI.
@@ -72,7 +86,7 @@ supabase db reset   # applies migrations + seed.sql
 
 The app runs without Supabase (accounts and saving are hidden). To enable them:
 
-1. Create a Supabase project, then `supabase link` and `supabase db push` (applies both migrations), and run `supabase/seed.sql`.
+1. Create a Supabase project, then `supabase link` and `supabase db push` (applies all three migrations), and run `supabase/seed.sql`.
 2. Copy `.env.example` to `.env.local` and fill it in. See that file for what each variable is; only `SCENARIO_ENCRYPTION_KEY` is secret.
 3. In the Supabase dashboard:
    - **Authentication > Providers > Email:** keep "Confirm email" on, and set the minimum password length to 10.
@@ -117,7 +131,7 @@ All variables are documented in `.env.example`.
 Set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` to show a Google map under the postcode box. Users click the map or drag the pin to set an exact spot; the nearest postcode (Postcodes.io) fills the postcode field and sets the region, and the vet search uses the exact point. Without the key, a built-in UK region map (ONS boundaries, no external requests) is shown instead.
 
 - Create a **browser** key (Google Cloud > APIs & Services > Credentials), enable the **Maps JavaScript API**, and restrict the key by **HTTP referrer** to your site URL (and `localhost:3000/*` for development) and by API to the Maps JavaScript API. The key ships to the browser, so the referrer restriction is what protects it.
-- Optionally set `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` to a map ID from Google Cloud (Map Management); it falls back to `DEMO_MAP_ID`. A map ID is required for the pin and for the map to follow the system light/dark theme.
+- Optionally set `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` to a map ID from Google Cloud (Map Management); it falls back to `DEMO_MAP_ID`. A map ID is required for the pin and for the map's dark colour scheme (the app has one dark design).
 - Privacy: the exact point stays in the browser. Only the existing `/api/vets` query receives it; saved scenarios still store just the encrypted postcode. `proxy.ts` allows the Google hosts the Maps JS CSP guide lists.
 - The artifact preview (`npm run preview:html`) always uses the built-in region map; Google scripts cannot load there.
 

@@ -1,4 +1,4 @@
-# pawprint-ledger
+# Tally
 
 UK pet ownership cost & compatibility simulator. Next.js (App Router) + Supabase.
 

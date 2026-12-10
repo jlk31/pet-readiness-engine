@@ -1,4 +1,4 @@
-# pawprint-ledger
+# Tally
 
 UK pet ownership cost and compatibility simulator. Next.js 16 (App Router) + TypeScript + Tailwind v4 + Recharts, Supabase for accounts. Users compare up to 3 pets by upfront, monthly and lifetime cost, fit with their lifestyle, nearby vets, and export a landlord pet resume.
 

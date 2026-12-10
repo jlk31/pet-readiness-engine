@@ -1,5 +1,5 @@
 {
-  "name": "pawprint-ledger",
+  "name": "tally",
   "private": true,
   "type": "module",
   "scripts": {

@@ -14,7 +14,7 @@ export async function GET(req: Request) {
   try {
     // Rounded to ~100m so nearby postcodes share a cache entry; cached for a week.
     const url = `${OVERPASS}?data=${encodeURIComponent(vetQuery(lat.toFixed(3), lon.toFixed(3)))}`;
-    const res = await fetch(url, { headers: { 'User-Agent': 'pawprint-ledger/0.1' }, next: { revalidate: 604800 } });
+    const res = await fetch(url, { headers: { 'User-Agent': 'tally/0.1' }, next: { revalidate: 604800 } });
     if (!res.ok) throw new Error(`Overpass ${res.status}`);
     const { elements } = (await res.json()) as { elements: OsmElement[] };
     return Response.json(toVets(elements, lat, lon));

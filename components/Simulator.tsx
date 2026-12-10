@@ -201,7 +201,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
     <div className={`mx-auto max-w-7xl py-8 ${PAGE_X} ${results.length ? 'pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] lg:pb-8' : ''}`}>
       <header className="mb-12 flex flex-col gap-8">
         <div className="flex flex-wrap items-center justify-between gap-x-4">
-          <p className="font-display text-lg font-bold tracking-tight">pawprint-ledger</p>
+          <p className="font-display text-lg font-bold tracking-tight">Tally</p>
           {account && (
             <nav className="flex flex-wrap items-center gap-x-4">
               {account.email ? (

@@ -21,6 +21,10 @@ components/
   Resume.tsx                 ✓ # Landlord Pet Resume + shopping checklist (print / copy as text)
   RegionMap.tsx              ✓ # built-in offline UK map: zoom, labels, districts, nearby markers
   PointMap.tsx               ✓ # Google map with a draggable pin (only with a Maps key)
+  MapLabels.tsx              ✓ # county and place labels for RegionMap, laid out per zoom step
+  PlaceSearch.tsx            ✓ # offline place and postcode district search on the map
+  NearbyPlaces.tsx           ✓ # nearest animal shelters and pet shops list
+  Icon.tsx                   ✓ # icon or species silhouette from lib/art.ts (CSS mask, CSP-safe)
 lib/
   types.ts                   ✓ # mirrors the DB schema
   engine.ts                  ✓ # pure functions: readiness score, gap costs, lifetime projection

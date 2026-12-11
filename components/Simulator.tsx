@@ -28,7 +28,10 @@ const band = (score: number) => score >= 80
 const SEVERITY_WORD: Record<Issue['severity'], string> = { blocker: 'Blocker', warning: 'Warning', info: 'Note' };
 const hhmm = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 const FREQ = { one_off: 'one-off', monthly: '/month', annual: '/year', per_night: '/night', emergency: 'if needed' } as const;
-const CELL = 'rounded-card border border-line bg-surface p-4 sm:p-6';
+const CELL = 'rounded-card border border-line bg-surface p-4 sm:p-6'; // a thing you compare: the pet cards
+const SECTION = 'border-t border-line pt-6'; // long-form results read as one page, split by rules, not boxed
+// Pet cards sit in one row when the column is wide enough for all of them, so none is left alone on a line.
+const CARD_COLS = ['', '', 'md:grid-cols-2', 'xl:grid-cols-3'];
 const H2 = 'font-display text-2xl font-bold tracking-tight';
 const GROUP = 'font-display text-lg font-bold tracking-tight'; // heading of a form group
 const PAGE_X = 'pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))]';
@@ -199,7 +202,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
   return (
     <div className="overflow-x-clip">
     <div className={`mx-auto max-w-7xl py-8 ${PAGE_X} ${results.length ? 'pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] lg:pb-8' : ''}`}>
-      <header className="mb-12 flex flex-col gap-8">
+      <header className="mb-10 flex flex-col gap-8">
         <div className="flex flex-wrap items-center justify-between gap-x-4">
           <p className="font-display text-lg font-bold tracking-tight">Tally</p>
           {account && (
@@ -216,22 +219,20 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
             </nav>
           )}
         </div>
-        <div className="grid items-end gap-12 lg:grid-cols-[1.5fr_1fr]">
-          <div className="flex min-w-0 flex-col gap-6">
-            <h1 className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight">
+        <div className="grid items-end gap-8 border-b border-line pb-8 md:grid-cols-[minmax(0,1fr)_auto]">
+          <div className="flex min-w-0 flex-col gap-4">
+            <h1 className="max-w-[16ch] font-display text-[clamp(2.25rem,5.5vw,4rem)] font-bold leading-[1.05] tracking-tight">
               Compare what different pets cost to keep.
             </h1>
-            <p className="max-w-[48ch] text-lg">
+            <p className="max-w-[52ch] text-lg text-muted">
               Prices are UK averages, adjusted for your region and for the hours you are out.
               {initial ? ` Showing your saved scenario "${initial.name}".` : ' Starts with an example: renting a flat in London, out 9 hours a day.'}
             </p>
           </div>
-          <div aria-hidden className="grid grid-cols-3 gap-4">
+          {/* The three default pets standing on the rule, in their chart colours. */}
+          <div aria-hidden className="-mb-8 flex items-end gap-2 sm:gap-4">
             {SPECIES.slice(0, 3).map((s, i) => (
-              <div key={s.id} className="grid aspect-square place-items-center rounded-card p-4"
-                style={{ background: `color-mix(in srgb, ${SERIES[i]} 12%, var(--surface))`, color: SERIES[i] }}>
-                <Icon name={s.kind} className="size-full" />
-              </div>
+              <span key={s.id} className="flex" style={{ color: SERIES[i] }}><Icon name={s.kind} className={['size-20 sm:size-24', 'size-24 sm:size-32', 'size-16 sm:size-20'][i]} /></span>
             ))}
           </div>
         </div>
@@ -362,7 +363,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
         </aside>
 
         {/* Results */}
-        <main className="flex min-w-0 flex-col gap-6">
+        <main className="flex min-w-0 flex-col gap-10">
           {results.length === 0 ? (
             <p className="rounded-card border border-dashed border-edge p-8 text-center">Pick at least one pet to compare.</p>
           ) : (
@@ -383,15 +384,15 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
                 </ul>
               </section>
 
-              <section className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))]">
+              <section aria-label="Your pets" className={`grid grid-cols-[minmax(0,1fr)] gap-4 ${CARD_COLS[results.length]}`}>
                 {results.map(({ sp, sim }, i) => (
                   <PetCard key={sp.id} name={sp.name} kind={sp.kind} sim={sim} i={i} emergencyOn={!!whatIfs.emergency}
                     onResume={() => { setResumeFor(sp.id); scrollTo(0, 0); }} />
                 ))}
               </section>
 
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-6">
-              <section className={`${CELL} lg:col-span-6`}>
+              <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 lg:grid-cols-6">
+              <section className={`${SECTION} lg:col-span-6`}>
                 <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0 max-w-[70ch]">
                     <h2 className={H2}>Lifetime cost, year by year</h2>
@@ -430,9 +431,9 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
 
               {results.length > 1 && <Comparison results={results} className={vets ? 'lg:col-span-4' : 'lg:col-span-6'} />}
               {vets && <VetList vets={vets} at={checkedAt} postcode={postcode} className={results.length > 1 ? 'lg:col-span-2' : 'lg:col-span-6'} exotic={results.filter((r) => ['reptile', 'bird'].includes(r.sp.kind)).map((r) => r.sp.name)} />}
-              <NearbyPlaces found={found} region={region} className={`${CELL} lg:col-span-6`} selected={sel?.key ?? null} onSelect={selectPlace} />
+              <NearbyPlaces found={found} region={region} className={`${SECTION} lg:col-span-6`} selected={sel?.key ?? null} onSelect={selectPlace} />
 
-              <section className={`${CELL} flex flex-col lg:col-span-6`}>
+              <section className={`${SECTION} flex flex-col lg:col-span-6`}>
                 <h2 className={`${H2} mb-2`}>Cost breakdown</h2>
                 {results.map(({ sp, sim }) => (
                   <details key={sp.id} className="disclosure border-t border-line">
@@ -496,11 +497,13 @@ function PetCard({ name, kind, sim, i, emergencyOn, onResume }: { name: string; 
   const b = band(score);
   return (
     <article className={`${CELL} flex flex-col gap-4`}>
-      <div className="flex items-start justify-between gap-4">
-        <h3 className="flex min-w-0 flex-col items-start gap-2 font-display text-xl font-bold leading-tight tracking-tight">
-          <Swatch i={i} />{name}
-        </h3>
-        <span style={{ color: SERIES[i] }}><Icon name={kind} className="size-14" /></span>
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-3">
+          <span style={{ color: SERIES[i] }}><Icon name={kind} className="size-12" /></span>
+          <Swatch i={i} />
+        </div>
+        {/* Two lines reserved, so the figures line up across the row of cards. */}
+        <h3 className="font-display text-xl font-bold leading-tight tracking-tight md:min-h-[2lh]">{name}</h3>
       </div>
       <dl className="grid grid-cols-2 gap-4">
         <div className="col-span-2 flex flex-col">
@@ -532,8 +535,8 @@ function PetCard({ name, kind, sim, i, emergencyOn, onResume }: { name: string; 
         {sim.insured ? `Insured: an emergency costs you the ${gbp(sim.emergency)} excess.` : `Uninsured: an emergency costs you ${gbp(sim.emergency)} at today's prices.`}
         {!emergencyOn && ' Turn on the stress test to add it.'}
       </p>
-      <button type="button" onClick={onResume} className="btn-ghost mt-auto self-start">
-        Landlord resume &amp; checklist <Icon name="file-text" className="size-4" />
+      <button type="button" onClick={onResume} className="btn-ghost mt-auto w-full">
+        Landlord resume &amp; checklist
       </button>
     </article>
   );
@@ -556,14 +559,17 @@ const ROWS: Row[] = [
 
 function Comparison({ results, className }: { results: { sp: SpeciesWithCosts; sim: Simulation }[]; className: string }) {
   return (
-    <section className={`${CELL} flex flex-col gap-4 ${className}`}>
-      <h2 className={H2}>Side by side</h2>
-      <div role="region" aria-label="Side by side comparison, scrolls sideways on narrow screens" tabIndex={0} className="overflow-x-auto">
+    <section className={`${SECTION} flex flex-col gap-4 ${className}`}>
+      <div>
+        <h2 className={H2}>Side by side</h2>
+        <p className="text-sm text-muted">The best figure in each row is in bold green.</p>
+      </div>
+      <div role="region" aria-label="Side by side comparison, scrolls sideways on narrow screens" tabIndex={0} className="relative overflow-x-auto">
         <table className="w-full min-w-[28rem] text-sm tabular-nums">
           <thead>
             <tr className="text-left">
-              <th className="sticky left-0 bg-surface p-3 font-semibold">Best value marked</th>
-              {results.map(({ sp }) => <th key={sp.id} scope="col" className="p-3 text-right font-semibold">{sp.name}</th>)}
+              <th className="sticky left-0 bg-bg py-3 pr-3"><span className="sr-only">Measure</span></th>
+              {results.map(({ sp }) => <th key={sp.id} scope="col" className="p-3 text-right align-bottom font-bold last:pr-0">{sp.name}</th>)}
             </tr>
           </thead>
           <tbody>
@@ -573,10 +579,10 @@ function Comparison({ results, className }: { results: { sp: SpeciesWithCosts; s
               const tie = vals.every((v) => v === target);
               return (
                 <tr key={label} className="border-t border-line">
-                  <th scope="row" className="sticky left-0 bg-surface p-3 text-left font-normal">{label}</th>
+                  <th scope="row" className="sticky left-0 bg-bg py-3 pr-3 text-left font-normal text-muted">{label}</th>
                   {vals.map((v, i) => (
-                    <td key={results[i].sp.id} className={`p-3 text-right font-mono ${v === target && !tie ? 'font-bold text-good' : ''}`}>
-                      {v === target && !tie && <span className="mr-2 text-xs font-bold uppercase tracking-wide">best</span>}{format(v)}
+                    <td key={results[i].sp.id} className={`p-3 text-right last:pr-0 ${v === target && !tie ? 'font-bold text-good' : ''}`}>
+                      {v === target && !tie && <span className="sr-only">Best: </span>}{format(v)}
                     </td>
                   ))}
                 </tr>
@@ -591,7 +597,7 @@ function Comparison({ results, className }: { results: { sp: SpeciesWithCosts; s
 
 function VetList({ vets, at, postcode, exotic, className }: { vets: Vet[] | 'loading' | { error: string }; at: string | null; postcode: string; exotic: string[]; className: string }) {
   return (
-    <section className={`${CELL} flex flex-col gap-4 ${className}`} aria-live="polite">
+    <section className={`${SECTION} flex flex-col gap-4 ${className}`} aria-live="polite">
       <div>
         <h2 className={H2}>Vets near {postcode.toUpperCase()}</h2>
         {at && vets !== 'loading' && <p className="text-sm text-muted">Checked at {at}</p>}
@@ -641,7 +647,7 @@ function Figure({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col">
       <dt className="text-sm font-bold">{label}</dt>
-      <dd className="font-display text-2xl font-bold tracking-tight tabular-nums">{value}</dd>
+      <dd className="font-display text-xl font-bold tracking-tight tabular-nums">{value}</dd>
     </div>
   );
 }

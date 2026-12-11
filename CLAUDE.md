@@ -13,6 +13,7 @@ Read this file and `docs/progress.md`, `docs/decisions.md`, `docs/known-issues.m
   - `engineer` (Sonnet, high): work that needs judgment. A feature across several files, a bug with no obvious cause.
   - `reviewer` (Sonnet, high, read-only): reads a diff against its brief and lists what fails it.
 - Independent jobs run in parallel.
+- When the session's own instructions say not to start workers unless the user asks, the orchestrator does small, single-file passes itself and still runs every check.
 - When a brief touches a security setting (CSP, Permissions-Policy, RLS), ask the user before briefing, so the worker isn't blocked midway.
 - Every brief states the goal, the files to read, and a "Done when:" check that can be run or seen.
 - Before accepting any worker's output, the orchestrator runs its check itself. If it fails, send it back with the failure. If a Haiku worker fails the same check twice, give the job to the engineer. Never pass on a worker's report unchecked.

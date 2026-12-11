@@ -52,6 +52,7 @@ supabase/
   tests/security.sql         ✓ # RLS / grants attack test (psql against local Supabase)
 scripts/
   gen-seed.mjs               ✓
+  gen-art.mjs                ✓ # npm run art -> lib/art.ts (silhouettes and icons)
   preview.mjs                ✓ # npm run preview:html -> dist/preview.html (single self-contained page)
 ```
 

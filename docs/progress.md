@@ -41,3 +41,4 @@
 - 2026-12-08: README structure now lists `lib/product.test.ts` and `lib/shopping.test.ts`.
 - 2026-12-09: README structure now lists `components/RegionMap.tsx` and `components/PointMap.tsx`.
 - 2026-12-10: README structure now lists the MapLabels, PlaceSearch, NearbyPlaces and Icon components.
+- 2026-12-11: README structure now lists `scripts/gen-art.mjs`.

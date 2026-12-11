@@ -57,6 +57,9 @@
   .btn:hover { background: var(--accent-fill-hover); }
   .btn-ghost { border-color: var(--edge); }
   .btn-ghost:hover { background: var(--raised); border-color: var(--fg); }
+  /* Pressed: one step deeper, so a tap is felt without movement. */
+  .btn:active:not(:disabled) { background: color-mix(in srgb, var(--accent-fill-hover) 85%, #000); }
+  .btn-ghost:active:not(:disabled) { background: var(--line); }
   .btn:disabled, .btn-ghost:disabled { background: var(--raised); color: var(--muted); border-color: var(--edge); cursor: not-allowed; }
   /* Text button: looks like a link, still 44px tall. */
   .link { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; color: var(--accent); font-weight: 700; text-underline-offset: .25em; cursor: pointer; }

@@ -28,7 +28,8 @@ const band = (score: number) => score >= 80
 const SEVERITY_WORD: Record<Issue['severity'], string> = { blocker: 'Blocker', warning: 'Warning', info: 'Note' };
 const hhmm = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 const FREQ = { one_off: 'one-off', monthly: '/month', annual: '/year', per_night: '/night', emergency: 'if needed' } as const;
-const CELL = 'rounded-card border border-line bg-surface p-4 sm:p-6';
+const CELL = 'border-t border-edge pt-6';
+const CARD = 'rounded-card border border-line bg-surface p-4 sm:p-6';
 const H2 = 'font-display text-2xl font-bold tracking-tight';
 const GROUP = 'font-display text-lg font-bold tracking-tight'; // heading of a form group
 const PAGE_X = 'pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))]';
@@ -199,9 +200,9 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
   return (
     <div className="overflow-x-clip">
     <div className={`mx-auto max-w-7xl py-8 ${PAGE_X} ${results.length ? 'pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] lg:pb-8' : ''}`}>
-      <header className="mb-12 flex flex-col gap-8">
-        <div className="flex flex-wrap items-center justify-between gap-x-4">
-          <p className="font-display text-lg font-bold tracking-tight">Tally</p>
+      <header className="mb-12 flex flex-col gap-10 lg:mb-16">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-line pb-4">
+          <p className="font-display text-xl font-black tracking-tight">Tally</p>
           {account && (
             <nav className="flex flex-wrap items-center gap-x-4">
               {account.email ? (
@@ -216,24 +217,14 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
             </nav>
           )}
         </div>
-        <div className="grid items-end gap-12 lg:grid-cols-[1.5fr_1fr]">
-          <div className="flex min-w-0 flex-col gap-6">
-            <h1 className="font-display text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight">
-              Compare what different pets cost to keep.
-            </h1>
-            <p className="max-w-[48ch] text-lg">
-              Prices are UK averages, adjusted for your region and for the hours you are out.
-              {initial ? ` Showing your saved scenario "${initial.name}".` : ' Starts with an example: renting a flat in London, out 9 hours a day.'}
-            </p>
-          </div>
-          <div aria-hidden className="grid grid-cols-3 gap-4">
-            {SPECIES.slice(0, 3).map((s, i) => (
-              <div key={s.id} className="grid aspect-square place-items-center rounded-card p-4"
-                style={{ background: `color-mix(in srgb, ${SERIES[i]} 12%, var(--surface))`, color: SERIES[i] }}>
-                <Icon name={s.kind} className="size-full" />
-              </div>
-            ))}
-          </div>
+        <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12">
+          <h1 className="max-w-[16ch] font-display text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[1.05] tracking-tight">
+            Compare what different pets cost to keep.
+          </h1>
+          <p className="max-w-[48ch] text-lg text-muted lg:pb-2">
+            Prices are UK averages, adjusted for your region and for the hours you are out.
+            {initial ? ` Showing your saved scenario "${initial.name}".` : ' Starts with an example: renting a flat in London, out 9 hours a day.'}
+          </p>
         </div>
       </header>
 
@@ -284,7 +275,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
                 {(['flat', 'house'] as const).map((h) => (
                   <label key={h} className="relative flex min-h-11 cursor-pointer items-center justify-center gap-2 px-3 py-2 font-bold capitalize has-[:checked]:bg-accent-fill has-[:checked]:text-accent-fg has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-(--ring)">
                     <input type="radio" id={`housing-${h}`} name="housing" checked={life.housing === h} onChange={() => set('housing', h)} className="sr-only" />
-                    <Icon name="house" className="size-4" />{h}
+                    {h}
                   </label>
                 ))}
               </div>
@@ -364,7 +355,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
         {/* Results */}
         <main className="flex min-w-0 flex-col gap-6">
           {results.length === 0 ? (
-            <p className="rounded-card border border-dashed border-edge p-8 text-center">Pick at least one pet to compare.</p>
+            <div className="flex flex-col gap-2 rounded-card border border-dashed border-edge p-8"><p className="font-display text-2xl font-bold tracking-tight">No pets picked</p><p className="text-muted">Tick up to three under Compare to see their costs side by side.</p></div>
           ) : (
             <>
               {/* Live summary: fixed to the bottom on phones, sticky at the top of this column on desktop. */}
@@ -383,14 +374,14 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
                 </ul>
               </section>
 
-              <section className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[repeat(auto-fit,minmax(17rem,1fr))]">
+              <section className={`grid grid-cols-[minmax(0,1fr)] gap-6 ${results.length === 2 ? 'md:grid-cols-2' : results.length === 3 ? 'xl:grid-cols-3' : ''}`}>
                 {results.map(({ sp, sim }, i) => (
                   <PetCard key={sp.id} name={sp.name} kind={sp.kind} sim={sim} i={i} emergencyOn={!!whatIfs.emergency}
                     onResume={() => { setResumeFor(sp.id); scrollTo(0, 0); }} />
                 ))}
               </section>
 
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-6">
+              <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 lg:grid-cols-6">
               <section className={`${CELL} lg:col-span-6`}>
                 <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0 max-w-[70ch]">
@@ -469,7 +460,7 @@ export default function Simulator({ account = null, initial, onSave, onSignOut }
           )}
         </main>
       </div>
-      <footer className="mt-12 max-w-[90ch] border-t border-line pt-6 text-sm text-muted">
+      <footer className="mt-16 max-w-[90ch] border-t border-line pt-6 text-xs text-muted">
         Pet silhouettes from <a href="https://game-icons.net" className="underline" target="_blank" rel="noreferrer">game-icons.net</a> by Lorc, Delapouite and contributors,
         licensed <a href="https://creativecommons.org/licenses/by/3.0/" className="underline" target="_blank" rel="noreferrer">CC BY 3.0</a>.
         Region map: Contains National Statistics and OS data &copy; Crown copyright and database right 2026,
@@ -495,7 +486,7 @@ function PetCard({ name, kind, sim, i, emergencyOn, onResume }: { name: string; 
   const { score, issues } = sim.readiness;
   const b = band(score);
   return (
-    <article className={`${CELL} flex flex-col gap-4`}>
+    <article className={`${CARD} flex flex-col gap-4`}>
       <div className="flex items-start justify-between gap-4">
         <h3 className="flex min-w-0 flex-col items-start gap-2 font-display text-xl font-bold leading-tight tracking-tight">
           <Swatch i={i} />{name}
@@ -532,8 +523,8 @@ function PetCard({ name, kind, sim, i, emergencyOn, onResume }: { name: string; 
         {sim.insured ? `Insured: an emergency costs you the ${gbp(sim.emergency)} excess.` : `Uninsured: an emergency costs you ${gbp(sim.emergency)} at today's prices.`}
         {!emergencyOn && ' Turn on the stress test to add it.'}
       </p>
-      <button type="button" onClick={onResume} className="btn-ghost mt-auto self-start">
-        Landlord resume &amp; checklist <Icon name="file-text" className="size-4" />
+      <button type="button" onClick={onResume} className="btn-ghost mt-auto w-full">
+        Landlord resume &amp; checklist
       </button>
     </article>
   );
@@ -557,12 +548,15 @@ const ROWS: Row[] = [
 function Comparison({ results, className }: { results: { sp: SpeciesWithCosts; sim: Simulation }[]; className: string }) {
   return (
     <section className={`${CELL} flex flex-col gap-4 ${className}`}>
-      <h2 className={H2}>Side by side</h2>
+      <div>
+        <h2 className={H2}>Side by side</h2>
+        <p className="text-sm text-muted">The best figure in each row is marked.</p>
+      </div>
       <div role="region" aria-label="Side by side comparison, scrolls sideways on narrow screens" tabIndex={0} className="overflow-x-auto">
         <table className="w-full min-w-[28rem] text-sm tabular-nums">
           <thead>
             <tr className="text-left">
-              <th className="sticky left-0 bg-surface p-3 font-semibold">Best value marked</th>
+              <th className="sticky left-0 bg-bg p-3 font-semibold"><span className="sr-only">Measure</span></th>
               {results.map(({ sp }) => <th key={sp.id} scope="col" className="p-3 text-right font-semibold">{sp.name}</th>)}
             </tr>
           </thead>
@@ -573,10 +567,10 @@ function Comparison({ results, className }: { results: { sp: SpeciesWithCosts; s
               const tie = vals.every((v) => v === target);
               return (
                 <tr key={label} className="border-t border-line">
-                  <th scope="row" className="sticky left-0 bg-surface p-3 text-left font-normal">{label}</th>
+                  <th scope="row" className="sticky left-0 bg-bg p-3 text-left font-normal">{label}</th>
                   {vals.map((v, i) => (
                     <td key={results[i].sp.id} className={`p-3 text-right font-mono ${v === target && !tie ? 'font-bold text-good' : ''}`}>
-                      {v === target && !tie && <span className="mr-2 text-xs font-bold uppercase tracking-wide">best</span>}{format(v)}
+                      {v === target && !tie && <span className="mr-1.5 text-xs font-normal">best</span>}{format(v)}
                     </td>
                   ))}
                 </tr>

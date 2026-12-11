@@ -16,6 +16,7 @@
 - Accessibility pass (axe 0 violations, 44px targets, AAA body text); offline UK data (outcodes, districts, shelters, pet shops, labels); zoomable labelled map with search, markers and geolocation.
 
 - Coordinate readout and entry removed; single dark navy + coral design with white text; no dark text on screen (filled controls use deep fills).
+- Unslop pass: type-only hero, open results sections instead of a card per section, pet cards in one row, quieter comparison markers, pressed states, designed empty state.
 
 ## Next
 - Deploy (e.g. Vercel) and set the Supabase site/redirect URLs and env vars there; add a Google Maps key for street-level maps.
@@ -42,3 +43,4 @@
 - 2026-12-09: README structure now lists `components/RegionMap.tsx` and `components/PointMap.tsx`.
 - 2026-12-10: README structure now lists the MapLabels, PlaceSearch, NearbyPlaces and Icon components.
 - 2026-12-11: README structure now lists `scripts/gen-art.mjs`.
+- 2026-12-11: Unslop design pass (layout and hierarchy; palette, copy rules and behaviour unchanged).

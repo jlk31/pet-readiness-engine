@@ -44,3 +44,4 @@
 - 2026-12-10: README structure now lists the MapLabels, PlaceSearch, NearbyPlaces and Icon components.
 - 2026-12-11: README structure now lists `scripts/gen-art.mjs`.
 - 2026-12-11: Design pass on the simulator (layout and hierarchy only; palette and tokens unchanged).
+- 2026-12-12: README structure now lists `scripts/gen-uk-map.mjs`.

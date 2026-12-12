@@ -53,6 +53,7 @@ supabase/
 scripts/
   gen-seed.mjs               ✓
   gen-art.mjs                ✓ # npm run art -> lib/art.ts (silhouettes and icons)
+  gen-uk-map.mjs             ✓ # node scripts/gen-uk-map.mjs -> lib/uk-map.ts (built-in UK region map)
   preview.mjs                ✓ # npm run preview:html -> dist/preview.html (single self-contained page)
 ```
 

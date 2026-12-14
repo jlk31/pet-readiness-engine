@@ -54,6 +54,7 @@ scripts/
   gen-seed.mjs               ✓
   gen-art.mjs                ✓ # npm run art -> lib/art.ts (silhouettes and icons)
   gen-uk-map.mjs             ✓ # node scripts/gen-uk-map.mjs -> lib/uk-map.ts (built-in UK region map)
+  gen-outcodes.mjs           ✓ # part of npm run data -> lib/outcodes.ts (postcode district centroids from Postcodes.io)
   gen-places.mjs             ✓ # part of npm run data -> lib/places.ts (shelters and pet shops from OpenStreetMap)
   preview.mjs                ✓ # npm run preview:html -> dist/preview.html (single self-contained page)
 ```

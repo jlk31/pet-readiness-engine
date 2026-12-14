@@ -46,3 +46,4 @@
 - 2026-12-11: Design pass on the simulator (layout and hierarchy only; palette and tokens unchanged).
 - 2026-12-12: README structure now lists `scripts/gen-uk-map.mjs`.
 - 2026-12-13: README structure now lists `scripts/gen-places.mjs`.
+- 2026-12-14: README structure now lists `scripts/gen-outcodes.mjs`.

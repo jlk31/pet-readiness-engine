@@ -48,3 +48,4 @@
 - 2026-12-13: README structure now lists `scripts/gen-places.mjs`.
 - 2026-12-14: README structure now lists `scripts/gen-outcodes.mjs`.
 - 2026-12-15: README structure now lists `scripts/gen-uk-districts.mjs`.
+- 2026-12-16: README structure now lists `scripts/gen-labels.mjs`.

@@ -58,6 +58,7 @@ scripts/
   gen-places.mjs             ✓ # part of npm run data -> lib/places.ts (shelters and pet shops from OpenStreetMap)
   gen-uk-districts.mjs       ✓ # part of npm run data -> lib/uk-districts.ts (local authority district outlines from ONS)
   gen-labels.mjs             ✓ # part of npm run data -> lib/uk-labels.ts (county, city and town map labels)
+  data-util.mjs              ✓ # shared by the npm run data scripts: cached curl downloads, ONS layers, point-in-polygon
   preview.mjs                ✓ # npm run preview:html -> dist/preview.html (single self-contained page)
 ```
 

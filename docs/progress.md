@@ -50,3 +50,4 @@
 - 2026-12-15: README structure now lists `scripts/gen-uk-districts.mjs`.
 - 2026-12-16: README structure now lists `scripts/gen-labels.mjs`.
 - 2026-12-17: README structure now lists `scripts/data-util.mjs`.
+- 2026-12-18: README structure now lists `lib/map-view.ts` and its test.

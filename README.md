@@ -38,6 +38,8 @@ lib/
   product.test.ts            ✓
   shopping.ts                ✓ # pure: shopping checklist totals, price parsing, saved-item cleaning
   shopping.test.ts           ✓
+  map-view.ts                ✓ # pure: zoom and pan maths for the RegionMap SVG view
+  map-view.test.ts           ✓
   fetch-safe.ts              ✓ # https fetch that refuses private/loopback addresses at connect time
   ratelimit.ts               ✓ # hit_rate_limit helpers shared by server actions and API routes
   crypto.ts                  ✓ # AES-256-GCM for postcodes at rest

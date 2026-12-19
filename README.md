@@ -4,7 +4,7 @@ UK pet ownership cost & compatibility simulator. Next.js (App Router) + Supabase
 
 ## Structure
 
-The main files, all built (✓). Smaller lib modules such as `search.ts`, `labels.ts` and the offline UK data files are not listed.
+The main files, all built (✓). Smaller lib modules such as `labels.ts` and the offline UK data files are not listed.
 
 ```
 app/
@@ -40,6 +40,8 @@ lib/
   shopping.test.ts           ✓
   map-view.ts                ✓ # pure: zoom and pan maths for the RegionMap SVG view
   map-view.test.ts           ✓
+  search.ts                  ✓ # offline place and postcode district search: folding, ranking, data glue
+  search.test.ts             ✓
   fetch-safe.ts              ✓ # https fetch that refuses private/loopback addresses at connect time
   ratelimit.ts               ✓ # hit_rate_limit helpers shared by server actions and API routes
   crypto.ts                  ✓ # AES-256-GCM for postcodes at rest

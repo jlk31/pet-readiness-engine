@@ -9,6 +9,7 @@ The main files, all built (✓). Smaller lib modules such as `labels.ts` and the
 ```
 app/
   layout.tsx                 ✓
+  globals.css                ✓ # colour tokens for the one dark design (navy, white text, coral)
   page.tsx                   ✓ # simulator: lifestyle form, score, 2 or 3 pet comparison, lifetime chart
   scenarios/page.tsx         ✓ # saved scenarios (signed-in only)
   login/                     ✓ # sign in / create account (+ optional Turnstile)

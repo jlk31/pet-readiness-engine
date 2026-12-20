@@ -52,3 +52,4 @@
 - 2026-12-17: README structure now lists `scripts/data-util.mjs`.
 - 2026-12-18: README structure now lists `lib/map-view.ts` and its test.
 - 2026-12-19: README structure now lists `lib/search.ts` and its test.
+- 2026-12-20: README structure now lists `app/globals.css`.

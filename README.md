@@ -43,6 +43,8 @@ lib/
   map-view.test.ts           ✓
   search.ts                  ✓ # offline place and postcode district search: folding, ranking, data glue
   search.test.ts             ✓
+  labels.ts                  ✓ # pure: map label collision placement and candidate boxes
+  labels.test.ts             ✓
   fetch-safe.ts              ✓ # https fetch that refuses private/loopback addresses at connect time
   ratelimit.ts               ✓ # hit_rate_limit helpers shared by server actions and API routes
   crypto.ts                  ✓ # AES-256-GCM for postcodes at rest

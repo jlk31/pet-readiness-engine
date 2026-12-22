@@ -54,3 +54,4 @@
 - 2026-12-19: README structure now lists `lib/search.ts` and its test.
 - 2026-12-20: README structure now lists `app/globals.css`.
 - 2026-12-21: README structure now lists `lib/labels.ts` and its test.
+- 2026-12-22: README structure intro no longer says `labels.ts` is unlisted; it names the generated lib files that are.

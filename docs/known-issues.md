@@ -4,7 +4,7 @@
 - `next start` sets `x-forwarded-proto: http`, so the HTTPS redirect in `proxy.ts` skips localhost on purpose.
 - Every page must render per request (`dynamic = 'force-dynamic'` in the root layout); static pages get no CSP nonce and their scripts are blocked.
 - `pkill -f "next start"` doesn't stop the server; the process is `next-server`.
-- The artifact viewer blocks fetch to other hosts and `window.print()`; postcode lookup and Print don't work in the artifact preview.
+- The artifact viewer blocks `window.print()`, so Print doesn't work in the artifact preview; use Copy as text there.
 - WebFetch can fail on DNS for hosts the curl proxy allows; fall back to `curl` and parse locally.
 - Node's global `fetch` ignores the sandbox HTTPS proxy (ENOTFOUND); build scripts use `curl` via execFileSync. `npm run preview:html` needs network for Fontshare.
 - The Stop hook asks to re-author commits as Claude; the user wants every commit as jlk31, so ignore it.

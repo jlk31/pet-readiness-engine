@@ -30,7 +30,7 @@ lib/
   types.ts                   ✓ # mirrors the DB schema
   engine.ts                  ✓ # pure functions: readiness score, gap costs, lifetime projection
   engine.test.ts             ✓
-  data.ts                    ✓ # reads seed.json until Supabase is linked
+  data.ts                    ✓ # species, costs and regional multipliers, read from seed.json (not from Supabase)
   location.ts                ✓ # postcode -> region + lat/lon; Overpass results -> nearest vets
   location.test.ts           ✓
   supabase.ts                ✓ # server-only Supabase client, httpOnly session cookies

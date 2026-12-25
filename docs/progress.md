@@ -57,3 +57,4 @@
 - 2026-12-22: README structure intro no longer says `labels.ts` is unlisted; it names the generated lib files that are.
 - 2026-12-23: Known issues no longer says postcode lookup fails in the artifact preview (it uses the bundled outcode data); only Print does.
 - 2026-12-24: README structure no longer says `lib/data.ts` reads seed.json only until Supabase is linked; it is linked and the app still reads the file.
+- 2026-12-25: README security headers row no longer lists Permissions-Policy twice.

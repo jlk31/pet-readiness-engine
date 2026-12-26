@@ -10,7 +10,7 @@ The main files, all built (✓). The generated files in `lib/` (`art.ts`, `uk-ma
 app/
   layout.tsx                 ✓
   globals.css                ✓ # colour tokens for the one dark design (navy, white text, coral)
-  page.tsx                   ✓ # simulator: lifestyle form, score, 2 or 3 pet comparison, lifetime chart
+  page.tsx                   ✓ # simulator: lifestyle form, score, 1 to 3 pets side by side, lifetime chart
   scenarios/page.tsx         ✓ # saved scenarios (signed-in only)
   login/                     ✓ # sign in / create account (+ optional Turnstile)
   auth/confirm/route.ts      ✓ # email confirmation link target

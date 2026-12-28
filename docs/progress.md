@@ -60,3 +60,4 @@
 - 2026-12-25: README security headers row no longer lists Permissions-Policy twice.
 - 2026-12-26: README structure now says the simulator takes 1 to 3 pets, not 2 or 3.
 - 2026-12-27: README Credits now give the ONS licence and the "Contains National Statistics" notice as separate sentences; two had been run together.
+- 2026-12-28: README Commands now lists `npm run build` and `npm start`.

@@ -73,6 +73,8 @@ scripts/
 
 ```bash
 npm run dev           # http://localhost:3000
+npm run build         # production build
+npm start             # serve the production build (run npm run build first)
 npm test              # every lib/*.test.ts (node:test): engine, validation, crypto, map, search and more
 npm run typecheck     # tsc --noEmit
 npm run audit         # dependency vulnerability scan

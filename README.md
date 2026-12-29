@@ -95,7 +95,8 @@ supabase db reset   # applies migrations + seed.sql
 - Money is stored in integer pence.
 - `cost_items.service` decides which `regional_multipliers` row applies (null = national price).
 - `cost_items.trigger` marks gap costs added by the scorer (e.g. dog walker when `hours_out_per_day > max_hours_alone`).
-- `per_night` and `emergency` items only feed the what-if toggles.
+- `per_night` items (boarding) are multiplied by the nights away per year and count towards the monthly cost; the extra-holiday what-if adds 14 nights.
+- `emergency` items set the "Emergency costs you" figure, and count towards the lifetime cost only when the emergency what-if is on.
 - Regions are matched on Postcodes.io `region` (England) or `country` (Scotland/Wales/NI); a missing row means a multiplier of 1.00.
 
 ## Accounts setup (Supabase)

@@ -62,3 +62,4 @@
 - 2026-12-27: README Credits now give the ONS licence and the "Contains National Statistics" notice as separate sentences; two had been run together.
 - 2026-12-28: README Commands now lists `npm run build` and `npm start`.
 - 2026-12-29: README Database notes no longer say boarding only feeds the what-if toggles; nights away put it in the monthly cost.
+- 2026-12-30: README SSRF row now says product lookups are limited in memory when Supabase is not set up.

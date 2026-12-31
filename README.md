@@ -149,7 +149,7 @@ Set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` to show a Google map under the postcode bo
 
 - Create a **browser** key (Google Cloud > APIs & Services > Credentials), enable the **Maps JavaScript API**, and restrict the key by **HTTP referrer** to your site URL (and `localhost:3000/*` for development) and by API to the Maps JavaScript API. The key ships to the browser, so the referrer restriction is what protects it.
 - Optionally set `NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID` to a map ID from Google Cloud (Map Management); it falls back to `DEMO_MAP_ID`. A map ID is required for the pin and for the map's dark colour scheme (the app has one dark design).
-- Privacy: the exact point stays in the browser. Only the existing `/api/vets` query receives it; saved scenarios still store just the encrypted postcode. `proxy.ts` allows the Google hosts the Maps JS CSP guide lists.
+- Privacy: the exact point is never saved. It is sent only to Postcodes.io (to find the nearest postcode) and to `/api/vets`, which rounds it to about 100 m before asking Overpass; saved scenarios still store just the encrypted postcode. `proxy.ts` allows the Google hosts the Maps JS CSP guide lists.
 - The artifact preview (`npm run preview:html`) always uses the built-in region map; Google scripts cannot load there.
 
 ## Credits

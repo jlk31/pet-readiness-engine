@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SPECIES, MULTIPLIERS } from './data.ts';
-import { multipliersFor, simulate, DEFAULT_ASSUMPTIONS, INSURANCE_EXCESS } from './engine.ts';
+import { assess, multipliersFor, simulate, DEFAULT_ASSUMPTIONS, INSURANCE_EXCESS } from './engine.ts';
 import type { Lifestyle } from './types.ts';
 
 const [cat, dog, gecko] = ['indoor-adult-cat', 'medium-dog', 'leopard-gecko'].map((id) => SPECIES.find((s) => s.id === id)!);
@@ -26,6 +26,21 @@ test('dog left alone in a flat: walker added, blocked on housing', () => {
   assert.equal(s.readiness.score, 100 - 20 - 30 - 10);
   const notAlone = simulate(dog, { ...flatWorker, lives_alone: false }, national);
   assert.equal(s.monthly - notAlone.monthly, 30000);
+});
+
+test('allergies: high-allergen pets lose 40 and are blocked, level 3 loses 20 with a warning, low ones are unaffected', () => {
+  const allergic = { ...flatWorker, allergies: true };
+  const allergy = (r: ReturnType<typeof assess>) => r.issues.find((i) => i.message.startsWith('High allergen risk'))?.severity;
+  const high = assess(cat, allergic);
+  assert.equal(high.score, 60);
+  assert.equal(allergy(high), 'blocker');
+  const mid = assess({ ...cat, allergen_level: 3 }, allergic);
+  assert.equal(mid.score, 80);
+  assert.equal(allergy(mid), 'warning');
+  const low = assess(gecko, allergic);
+  assert.equal(low.score, 100);
+  assert.equal(allergy(low), undefined);
+  assert.equal(allergy(assess(cat, flatWorker)), undefined); // no allergies, no issue
 });
 
 test('London multiplies only tagged services', () => {
